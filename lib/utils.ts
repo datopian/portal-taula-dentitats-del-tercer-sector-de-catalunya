@@ -77,6 +77,17 @@ export function getResourceType(resource: object): string | undefined {
   return undefined;
 }
 
+// Licence shown on dataset pages that have no "Rights" text of their own
+export const DEFAULT_LICENSE = {
+  title: "Creative Commons Reconeixement 4.0",
+  url: "https://creativecommons.org/licenses/by/4.0/",
+};
+
+// The dataset's own reuse conditions (PortalJS Cloud "Rights" field), if set
+export function getDatasetRights(dataset: { rights?: string }) {
+  return dataset.rights?.trim() || undefined;
+}
+
 export function capitalizeFirstLetter(str: string) {
   if (str.length === 0) {
     return str;
