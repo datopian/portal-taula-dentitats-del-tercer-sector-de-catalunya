@@ -3,6 +3,13 @@ import { Dataset } from "@portaljs/ckan";
 import { BreadcrumbJsonLd, LogoJsonLd, NextSeo, DatasetJsonLd } from "next-seo";
 import { DEFAULT_LICENSE, getDatasetRights } from "@/lib/utils";
 
+// Schema.org expects the licence as a URL: plain-text Rights are left out
+// (they're shown on the page), and datasets without Rights get CC BY 4.0
+function structuredLicense(rights?: string) {
+  if (!rights) return DEFAULT_LICENSE.url;
+  return /^https?:\/\//.test(rights) ? rights : undefined;
+}
+
 export function DatasetPageStructuredData({
   dataset,
 }: {
@@ -74,8 +81,7 @@ export function DatasetPageStructuredData({
           name: ownerOrg,
         }}
         keywords={dataset.tags?.map(tag => tag.name) || []}
-        // Same licence as shown on the page
-        license={getDatasetRights(dataset) ?? DEFAULT_LICENSE.url}
+        license={structuredLicense(getDatasetRights(dataset))}
         distribution={
           dataset.resources?.map(res => ({
             '@type': 'DataDownload',
