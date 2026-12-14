@@ -10,6 +10,8 @@ export interface Dataset {
     license_id?: string;
     license_title?: string;
     license_url?: string;
+    // Reuse conditions set in PortalJS Cloud's "Rights" field
+    rights?: string;
     maintainer?: string;
     maintainer_email?: string;
     metadata_created?: string;

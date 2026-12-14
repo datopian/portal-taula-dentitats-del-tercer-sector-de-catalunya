@@ -1,7 +1,12 @@
 import Link from "next/link";
 import {  Resource, Tag } from "@portaljs/ckan";
 import { ArrowDownTrayIcon } from "@heroicons/react/20/solid";
-import { formatLabel, getTimeAgo } from "@/lib/utils";
+import {
+  DEFAULT_LICENSE,
+  formatLabel,
+  getDatasetRights,
+  getTimeAgo,
+} from "@/lib/utils";
 import { Dataset } from "@/schemas/dataset.interface";
 import { RiExternalLinkLine } from "react-icons/ri";
 import useTranslation from "next-translate/useTranslation";
@@ -22,6 +27,8 @@ export default function DatasetInfo({
     { format: "rdf", label: "RDF" },
     { format: "ttl", label: "TTL" },
   ];
+
+  const rights = getDatasetRights(dataset);
 
   const dms = process.env.NEXT_PUBLIC_DMS
   const [apiUrl, mainOrgName] = dms.split("/@");
@@ -162,25 +169,32 @@ export default function DatasetInfo({
             />
           </svg>
           Llicència:{" "}
-          <a
-            href="https://creativecommons.org/licenses/by/4.0/"
-            className="text-accent hover:text-darkaccent transition"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Creative Commons Reconeixement 4.0
-          </a>
-          <a
-            href="https://opendefinition.org/od/2.1/en/"
-            className="inline-flex items-center ml-2"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {/* Text badge: the external Open Definition image is no longer served */}
-            <span className="border border-accent text-accent rounded px-1 text-[10px] font-semibold uppercase leading-4">
-              Dades obertes
-            </span>
-          </a>
+          {rights ? (
+            // The dataset's own reuse conditions, e.g. the provider's terms
+            <span className="text-gray-700">{rights}</span>
+          ) : (
+            <>
+              <a
+                href={DEFAULT_LICENSE.url}
+                className="text-accent hover:text-darkaccent transition"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {DEFAULT_LICENSE.title}
+              </a>
+              <a
+                href="https://opendefinition.org/od/2.1/en/"
+                className="inline-flex items-center ml-2"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {/* Text badge: the external Open Definition image is no longer served */}
+                <span className="border border-accent text-accent rounded px-1 text-[10px] font-semibold uppercase leading-4">
+                  Dades obertes
+                </span>
+              </a>
+            </>
+          )}
         </span>
       </div>
     </div>

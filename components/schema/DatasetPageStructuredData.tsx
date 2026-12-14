@@ -1,8 +1,13 @@
 import nextSeoConfig, { imageUrl, siteTitle, url } from "@/next-seo.config";
 import { Dataset } from "@portaljs/ckan";
 import { BreadcrumbJsonLd, LogoJsonLd, NextSeo, DatasetJsonLd } from "next-seo";
+import { DEFAULT_LICENSE, getDatasetRights } from "@/lib/utils";
 
-export function DatasetPageStructuredData({ dataset }: { dataset: Dataset }) {
+export function DatasetPageStructuredData({
+  dataset,
+}: {
+  dataset: Dataset & { rights?: string };
+}) {
   const title = dataset.title || dataset.name
   const ownerOrg = dataset?.organization?.name || "Organization"
   const datasetUrl = `${url}/@${ownerOrg}/${dataset.name}`
@@ -69,7 +74,8 @@ export function DatasetPageStructuredData({ dataset }: { dataset: Dataset }) {
           name: ownerOrg,
         }}
         keywords={dataset.tags?.map(tag => tag.name) || []}
-        license={dataset.license_title}
+        // Same licence as shown on the page
+        license={getDatasetRights(dataset) ?? DEFAULT_LICENSE.url}
         distribution={
           dataset.resources?.map(res => ({
             '@type': 'DataDownload',
