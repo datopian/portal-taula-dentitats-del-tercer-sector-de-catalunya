@@ -1,7 +1,7 @@
 /* eslint-disable import/no-anonymous-default-export */
 
-export const siteTitle = "Espai de Dades";
-export const title = "Espai de Dades";
+export const siteTitle = "Espai de Dades Obertes";
+export const title = "Espai de Dades Obertes";
 export const description =
   "Un nou espai per trobar, compartir i utilitzar dades de l’àmbit social disponibles per a tothom.";
 
@@ -60,7 +60,9 @@ export default {
   additionalLinkTags: [
     {
       rel: "icon",
-      href: "/favicon.ico",
+      href: "/favicon-taula-192.png",
+      type: "image/png",
+      sizes: "192x192",
     },
     {
       rel: "apple-touch-icon",

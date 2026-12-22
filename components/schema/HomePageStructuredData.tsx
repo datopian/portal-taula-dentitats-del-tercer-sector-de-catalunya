@@ -6,7 +6,7 @@ export function HomePageStructuredData() {
     <>
       <LogoJsonLd
         url={url}
-        logo={`${url}/favicon.ico`}
+        logo={`${url}/favicon-taula-192.png`}
       />
       <NextSeo title={`Inici | ${siteTitle}`} {...nextSeoConfig} />
       <BreadcrumbJsonLd

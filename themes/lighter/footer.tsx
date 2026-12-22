@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import DataSources from "./data-sources";
 import {
-  RiFacebookFill,
-  RiFlickrFill,
   RiInstagramFill,
   RiLinkedinFill,
   RiTwitterXFill,
@@ -25,7 +23,7 @@ const LighterThemeFooter: React.FC = () => {
   const navigation = {
     links: [
       {
-        name: "Sobre la Taula del Tercer Sector",
+        name: "Sobre la Taula del Tercer Sector Social",
         href: "https://www.tercersector.cat/qui-som/la-taula-del-tercer-sector",
         target: "_blank",
       },
@@ -42,28 +40,16 @@ const LighterThemeFooter: React.FC = () => {
         icon: (props: IconProps) => <RiTwitterXFill {...props} />,
       },
       {
-        name: "facebook",
-        href: "https://www.facebook.com/tercersector.cat",
+        name: "linkedin",
+        href: "https://www.linkedin.com/company/taula-d%27entitats-del-tercer-sector-social-de-catalunya",
         // eslint-disable-next-line
-        icon: (props: IconProps) => <RiFacebookFill {...props} />,
+        icon: (props: IconProps) => <RiLinkedinFill {...props} />,
       },
       {
         name: "instagram",
         href: "https://www.instagram.com/taula3sector/",
         // eslint-disable-next-line
         icon: (props: IconProps) => <RiInstagramFill {...props} />,
-      },
-      {
-        name: "flickr",
-        href: "https://www.flickr.com/photos/tercersector/",
-        // eslint-disable-next-line
-        icon: (props: IconProps) => <RiFlickrFill {...props} />,
-      },
-      {
-        name: "linkedin",
-        href: "https://www.linkedin.com/company/taula-d%27entitats-del-tercer-sector-social-de-catalunya",
-        // eslint-disable-next-line
-        icon: (props: IconProps) => <RiLinkedinFill {...props} />,
       },
       {
         name: "youtube",
