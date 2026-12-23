@@ -16,7 +16,7 @@ export const getServerSideProps = async () => {
 export default function AboutPage({ content }: { content: string }) {
   return (
     <Layout>
-      <NextSeo title={`Què és l’Espai de Dades del Tercer Sector Social | ${siteTitle}`} />
+      <NextSeo title={`Què és l’Espai de Dades Obertes del Tercer Sector Social | ${siteTitle}`} />
       <main className="custom-container py-8">
         <MarkdownRenderer content={content} />
       </main>

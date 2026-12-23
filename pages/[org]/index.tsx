@@ -43,6 +43,36 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   };
 };
 
+// Preserve the description managed in PortalJS; only format the Taula introduction.
+function formatOrganizationDescription(org: { name: string; description?: string }) {
+  const description: string = (org.description ?? "")
+    .replace(/<\/?[^>]+(>|$)/g, "");
+  if (org.name !== "taula-dentitats-del-tercer-sector-de-catalunya") {
+    return description;
+  }
+
+  const namePattern = /Taula d[’\']entitats del Tercer Sector Social de Catalunya/;
+  const paragraphs = description.split(/(?<=salut mental\.)\s+(?=Consulta informació)/i);
+  return paragraphs.map((paragraph, index) => {
+    const nameMatch = paragraph.match(namePattern);
+    const nameIndex = nameMatch?.index ?? -1;
+    const name = nameMatch?.[0] ?? "";
+    return (
+      <p key={index} className={index > 0 ? "mt-4" : undefined}>
+        {nameIndex === -1 ? paragraph : (
+          <>
+            {paragraph.slice(0, nameIndex)}
+            <a href="https://www.tercersector.cat/" className="underline hover:text-accent">
+              {name}
+            </a>
+            {paragraph.slice(nameIndex + name.length)}
+          </>
+        )}
+      </p>
+    );
+  });
+}
+
 export default function OrgPage({ org }): JSX.Element {
   const {t} = useTranslation("common");
   const tabs = [
@@ -64,7 +94,7 @@ export default function OrgPage({ org }): JSX.Element {
           <HeroSection
             title={org.title}
             cols="6"
-            description={org.description?.replace(/<\/?[^>]+(>|$)/g, "")}
+            description={formatOrganizationDescription(org)}
           />
           <OrgNavCrumbs
             org={{

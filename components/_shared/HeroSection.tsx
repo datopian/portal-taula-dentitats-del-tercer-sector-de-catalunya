@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export default function HeroSection({
   title = "Search",
   titleAccent = "",
@@ -7,7 +9,7 @@ export default function HeroSection({
   title?: string;
   titleAccent?: string;
   cols?: string;
-  description?: string;
+  description?: ReactNode;
 }) {
   return (
     <section className={`row-start-1 row-span-3 col-span-full`}>
@@ -23,9 +25,15 @@ export default function HeroSection({
               {title} <span className="text-accent">{titleAccent}</span>
             </h1>
             {description && (
-              <p className="mt-4 text-[16px] md:text-[18px] text-[var(--text-gray)] lg:max-w-[80%]">
-                {description}
-              </p>
+              typeof description === "string" ? (
+                <p className="mt-4 text-[16px] md:text-[18px] text-[var(--text-gray)] lg:max-w-[80%]">
+                  {description}
+                </p>
+              ) : (
+                <div className="mt-4 text-[16px] md:text-[18px] text-[var(--text-gray)] lg:max-w-[80%]">
+                  {description}
+                </div>
+              )
             )}
           </div>
         </div>
