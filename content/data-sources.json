@@ -48,6 +48,26 @@
           "name": "Universitat Oberta de Catalunya (UOC)",
           "url": "https://www.uoc.edu/",
           "logo": "/images/data-sources/uoc.svg"
+        },
+        {
+          "name": "ECOM",
+          "url": "https://www.ecom.cat/",
+          "logo": "/images/data-sources/ecom.svg"
+        },
+        {
+          "name": "Entitats Catalanes d’Acció Social (ECAS)",
+          "url": "https://acciosocial.org/",
+          "logo": "/images/data-sources/ecas.png"
+        },
+        {
+          "name": "Federació d’Entitats amb Projectes i Pisos Assistits (FEPA)",
+          "url": "https://www.fepa.cat/",
+          "logo": "/images/data-sources/fepa.png"
+        },
+        {
+          "name": "Càritas Catalunya",
+          "url": "https://www.caritascatalunya.cat/",
+          "logo": "/images/data-sources/caritas-catalunya.jpg"
         }
       ]
     }
