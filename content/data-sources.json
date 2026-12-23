@@ -15,11 +15,6 @@
           "logo": "/images/data-sources/idescat.jpg"
         },
         {
-          "name": "Institut Metròpoli",
-          "url": "https://www.institutmetropoli.cat/ca/",
-          "logo": "/images/data-sources/institut-metropoli.png"
-        },
-        {
           "name": "Instituto Nacional de Estadística (INE)",
           "url": "https://www.ine.es/",
           "logo": "https://www.ine.es/menus/_b/img/LogoINE.svg"
@@ -48,6 +43,11 @@
           "name": "Universitat Oberta de Catalunya (UOC)",
           "url": "https://www.uoc.edu/",
           "logo": "/images/data-sources/uoc.svg"
+        },
+        {
+          "name": "Institut Metròpoli",
+          "url": "https://www.institutmetropoli.cat/ca/",
+          "logo": "/images/data-sources/institut-metropoli.png"
         },
         {
           "name": "ECOM",
