@@ -26,13 +26,28 @@ const DataSources: React.FC = () => (
                 title={org.name}
                 className="block"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={org.logo}
-                  alt={org.name}
-                  loading="lazy"
-                  className="h-10 md:h-12 w-auto max-w-[180px] object-contain mix-blend-multiply"
-                />
+                {org.logo === "/images/data-sources/caritas-catalunya.jpg" ? (
+                  // Crop the large whitespace in the original logo without
+                  // distorting it, using the same display height as its peers.
+                  <span className="relative block h-10 md:h-12 w-[145px] md:w-[174px] overflow-hidden mix-blend-multiply">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={org.logo}
+                      alt={org.name}
+                      loading="lazy"
+                      className="absolute h-auto max-w-none"
+                      style={{ width: "119.34%", left: "-1.64%", top: "-70.24%" }}
+                    />
+                  </span>
+                ) : (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={org.logo}
+                    alt={org.name}
+                    loading="lazy"
+                    className="h-10 md:h-12 w-auto max-w-[180px] object-contain mix-blend-multiply"
+                  />
+                )}
               </a>
             </li>
           ))}
