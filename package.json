@@ -24,7 +24,7 @@
     "@tailwindcss/typography": "^0.5.10",
     "clsx": "^2.1.1",
     "minisearch": "^5.0.0",
-    "next": "^13.0.0",
+    "next": "^15.5.29",
     "next-seo": "^5.5.0",
     "next-translate": "^2.6.2",
     "papaparse": "^5.5.1",
